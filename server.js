@@ -24,7 +24,7 @@ const io = new Server(server, {
 
     cors: {
         origin: [
-            "https://quantum.gruecolimp.com",
+            "https://hospital.gruecolimp.com",
 
            
         ],
