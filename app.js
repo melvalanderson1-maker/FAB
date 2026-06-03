@@ -18,6 +18,27 @@ const terrenosRoutes = require("./src/routes/terrenos.routes");
 
 const filtrosRoutes = require("./src/routes/filtros.routes");
 
+const lecturasRouter = require("./src/routes/lecturas.routes");
+
+
+const qrbedRoutes = require("./src/routes/qrbed.routes");
+
+const camasRoutes = require("./src/routes/camas.routes");
+
+
+
+
+
+
+
+const bedEngineRoutes = require("./src/routes/bedEngine.routes");
+
+
+const pacientesRoutes = require("./src/routes/pacientes.routes");
+const areasRoutes = require("./src/routes/areas.routes");
+const solicitudesRoutes = require("./src/routes/solicitudes.routes");
+
+
 
 
 const app = express();
@@ -78,5 +99,25 @@ app.use("/api/sensores", sensoresRoutes);
 app.use("/api/terrenos", terrenosRoutes);
 
 app.use("/api/filtros", filtrosRoutes);
+
+app.use("/api/lecturas", lecturasRouter);
+
+
+
+app.use("/api/qrbed", qrbedRoutes);
+
+app.use("/api/camas", camasRoutes);
+
+
+
+
+
+app.use("/api/solicitudes", solicitudesRoutes);
+app.use("/api/bedEngine", bedEngineRoutes);
+
+
+app.use("/api/pacientes", pacientesRoutes);
+app.use("/api/areas", areasRoutes);
+
 
 module.exports = app;

@@ -63,14 +63,14 @@ exports.login = async (req, res) => {
     // =========================
 
     const [permisosRows] = await pool.query(`
-        SELECT p.codigo
+        SELECT p.nombre
         FROM usuario_permisos up
         INNER JOIN permisos p
             ON p.id = up.permiso_id
         WHERE up.usuario_id = ?
     `, [user.id]);
 
-    const permisos = permisosRows.map(p => p.codigo);
+    const permisos = permisosRows.map(p => p.nombre);
 
     // =========================
     // 2. PASSWORD
