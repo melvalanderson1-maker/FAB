@@ -51,21 +51,45 @@ exports.detalleCama = async (req, res) => {
   try {
     const { id } = req.params;
 
-    const [[cama]] = await pool.query(
-      `SELECT
-         c.*,
-         a.nombre AS area_nombre, a.codigo AS area_codigo,
-         pi.numero AS piso_numero,
-         p.nombre AS paciente_nombre,
-         p.dni, p.diagnostico_principal, p.prioridad, p.fecha_ingreso
-       FROM camas c
-       JOIN areas a ON a.id = c.area_id
-       JOIN pisos pi ON pi.id = a.piso_id
-       LEFT JOIN pacientes p ON p.id = c.paciente_id
-       WHERE c.id = ?`,
-      [id]
-    );
+  const [[cama]] = await pool.query(
+    `SELECT
+        c.*,
 
+        a.nombre AS area_nombre,
+        a.codigo AS area_codigo,
+
+        pi.numero AS piso_numero,
+
+        p.nombre AS paciente_nombre,
+        p.dni,
+        p.diagnostico_principal,
+        p.prioridad,
+        p.fecha_ingreso,
+
+        sc.motivo AS motivo_clinico,
+        sc.fecha_solicitud AS fecha_ingreso_solicitud
+
+    FROM camas c
+
+    JOIN areas a
+        ON a.id = c.area_id
+
+    JOIN pisos pi
+        ON pi.id = a.piso_id
+
+    LEFT JOIN pacientes p
+        ON p.id = c.paciente_id
+
+    LEFT JOIN solicitudes_cama sc
+        ON sc.cama_id = c.id
+        AND sc.estado = 'aprobada'
+
+    WHERE c.id = ?
+
+    ORDER BY sc.fecha_resolucion DESC
+    LIMIT 1`,
+    [id]
+  );
     if (!cama) return res.status(404).json({ ok: false, message: "Cama no encontrada" });
 
     // Últimos 5 cambios de estado

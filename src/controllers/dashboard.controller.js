@@ -131,7 +131,13 @@ exports.obtenerMapaCamas = async (req, res) => {
             p.nombre AS piso_nombre,
 
             pa.nombre AS paciente_nombre,
+            pa.dni,
+            pa.diagnostico_principal,
             pa.fecha_ingreso,
+
+            sc.motivo AS motivo_clinico,
+            sc.fecha_solicitud AS fecha_ingreso_solicitud,
+
 
             NOW() AS ultima_actualizacion,
 
@@ -156,6 +162,21 @@ exports.obtenerMapaCamas = async (req, res) => {
 
         LEFT JOIN pacientes pa
             ON pa.id = c.paciente_id
+
+        LEFT JOIN (
+            SELECT
+                cama_id,
+                motivo,
+                fecha_solicitud
+            FROM solicitudes_cama sc1
+            WHERE sc1.id = (
+                SELECT MAX(sc2.id)
+                FROM solicitudes_cama sc2
+                WHERE sc2.cama_id = sc1.cama_id
+                AND sc2.estado = 'aprobada'
+            )
+        ) sc
+        ON sc.cama_id = c.id
 
         WHERE c.activa = 1
         AND a.hospital_id = ?
